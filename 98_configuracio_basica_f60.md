@@ -28,7 +28,7 @@ Exemple utilitzat:
 
 Els noms dels menús poden variar lleugerament segons la versió de FortiOS. Connecta't a la interfície web per la LAN; en aquest F60 la interfície LAN és `internal`.
 
-### 1. Configurar la WAN i la LAN
+### 1. Configurar la WAN i la LAN (entorn gràfic)
 
 1. Ves a **Network > Interfaces** i edita `wan1`.
 2. Selecciona **Addressing mode: DHCP** i el rol **WAN**.
@@ -42,7 +42,7 @@ Els noms dels menús poden variar lleugerament segons la versió de FortiOS. Con
 
 Si estàs connectat per la LAN amb l'adreça de fàbrica, en canviar-ne la IP perdràs temporalment la sessió. Configura l'ordinador a la subxarxa `192.168.10.0/24` i torna a connectar-te a `https://192.168.10.1`.
 
-### 2. Afegir la ruta estàtica per defecte
+### 2. Afegir la ruta estàtica per defecte (entorn gràfic)
 
 1. Ves a **Network > Static Routes** i selecciona **Create New**.
 2. Configura:
@@ -51,7 +51,7 @@ Si estàs connectat per la LAN amb l'adreça de fàbrica, en canviar-ne la IP pe
    - **Interface:** `wan1`.
 3. Desa la ruta.
 
-### 3. Crear la política de sortida a Internet
+### 3. Crear la política de sortida a Internet (entorn gràfic)
 
 1. Ves a **Policy & Objects > Firewall Policy** i selecciona **Create New**.
 2. Configura la política:
@@ -72,7 +72,7 @@ Després de generar trànsit des d'un equip LAN, pots comprovar a **Network > In
 
 ## Configuració des de la CLI
 
-### 1. Configurar la WAN i la LAN
+### 1. Configurar la WAN i la LAN (CLI)
 
 Configura la WAN perquè obtingui l'adreça per DHCP. `defaultgw disable` evita que el FortiGate instal·li també una ruta per defecte dinàmica; més avall s'afegeix explícitament la ruta estàtica cap a `192.168.1.1`. La interfície LAN és `internal`:
 
@@ -97,7 +97,7 @@ Si estàs connectat per la LAN amb l'adreça de fàbrica, en canviar-ne la IP pe
 
 Connecta el cable del proveïdor a `wan1` i els equips o el commutador de la xarxa interna al port LAN corresponent.
 
-### 2. Afegir la ruta estàtica per defecte
+### 2. Afegir la ruta estàtica per defecte (CLI)
 
 La ruta `0.0.0.0/0` envia cap al router el trànsit destinat a qualsevol xarxa no local:
 
@@ -111,7 +111,7 @@ config router static
 end
 ```
 
-### 3. Crear la política de sortida a Internet
+### 3. Crear la política de sortida a Internet (CLI)
 
 La política permet el trànsit de `internal` cap a la WAN i activa NAT perquè els equips locals surtin amb l'adreça WAN del FortiGate:
 
@@ -160,4 +160,4 @@ Des de l'equip connectat a la LAN, comprova:
 3. Que `ping 1.1.1.1` funciona. Si no respon, prova d'obrir una pàgina HTTPS: alguns proveïdors bloquegen el ping.
 4. Que la resolució DNS funciona amb `nslookup www.fortinet.com` i que es pot obrir una pàgina web.
 
-Si el ping a la LAN funciona però no hi ha sortida a Internet, revisa la ruta per defecte, la política (interfícies d'entrada/sortida i NAT), la configuració del gateway de l'ISP i els comptadors de la política a la interfície web.
+Si el ping a la LAN funciona però no hi ha sortida a Internet, revisa la ruta per defecte, la política (interfícies d'entrada/sortida i NAT), la configuració del gateway de l'ISP i els comptadors de la política a la interfície gràfica.
