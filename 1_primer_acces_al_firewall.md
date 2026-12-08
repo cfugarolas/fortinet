@@ -9,6 +9,7 @@ Per consultar totes les interfícies i la configuració definida a FortiGate, ex
 ```bash
 get system interface
 ```
+
 ![Adaptadors de xarxa del Fortinet](img/1/captura0.jpg)
 
 *Exemple dels adaptadors de xarxa configurats al Fortinet.*
@@ -18,7 +19,9 @@ Per obtenir únicament informació sobre les interfícies físiques, executa:
 ```bash
 get system interface physical
 ```
+
 ![Adaptadors de xarxa del Fortinet](img/1/captura0.5.jpg)
+
 ---
 
 ## 2. Habilitar l'accés HTTP a `port1`
