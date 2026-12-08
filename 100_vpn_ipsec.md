@@ -42,11 +42,17 @@ Al primer pas, tria **Local User**. Aquesta opció emmagatzema les credencials a
 
 L'assistent també pot treballar amb altres tipus d'usuaris, com ara LDAP, RADIUS o SSO. Quan es tracta d'un entorn amb molts comptes, és preferible utilitzar un servidor d'identitat centralitzat en lloc de crear molts usuaris locals.
 
-![Pas de les credencials](img/100/captura_vpn_ipsec_01.jpg)
-
 Introdueix el nom d'usuari i la contrasenya. A l'exemple, el nom és `usari`.
 
-![Configuració addicional i estat del usuari](img/100/captura_vpn_ipsec_02.jpg)
+![Introducció del nom d'usuari i la contrasenya](img/100/captura_vpn_ipsec_00.1.jpg)
+
+La contrasenya de la captura està emmascarada. Fes servir una contrasenya única i guarda-la de manera segura; no la publiquis ni la comparteixis.
+
+![Opció d'autenticació de dos factors](img/100/captura_vpn_ipsec_01.jpg)
+
+En aquesta pantalla pots activar **Two-factor Authentication** perquè l'inici de sessió requereixi un segon factor, a més de la contrasenya. Activa-ho només si tens configurat el mètode o el token necessari per als usuaris; si no, deixa-ho desactivat per a aquest exemple.
+
+![Configuració addicional i estat de l'usuari](img/100/captura_vpn_ipsec_02.jpg)
 
 Revisa les opcions següents:
 
