@@ -1,6 +1,6 @@
 # Configuració VPN IPsec
 
-Aquesta guia mostra com configurar una VPN IPsec d'accés remot amb FortiClient al FortiGate 60F. A l'exemple es crea l'usuari local `usari`, el grup `VPN_IPSEC_GROUP` i el túnel `vpn_ipsec`.
+Aquesta guia mostra com configurar una VPN IPsec d'accés remot amb FortiClient al FortiGate 60F. A l'exemple es crea l'usuari local `usuari`, el grup `VPN_IPSEC_GROUP` i el túnel `vpn_ipsec`.
 
 El túnel permet als usuaris remots obtenir una adreça dins la xarxa VPN i accedir als recursos accessibles des de la interfície `internal`.
 
@@ -20,7 +20,7 @@ Comprova que disposes de:
 
 | Element | Valor |
 | --- | --- |
-| Usuari local | `usari` |
+| Usuari local | `usuari` |
 | Grup Firewall | `VPN_IPSEC_GROUP` |
 | Nom del túnel | `vpn_ipsec` |
 | Tipus de plantilla | Remote Access |
@@ -42,7 +42,7 @@ Al primer pas, tria **Local User**. Aquesta opció emmagatzema les credencials a
 
 L'assistent també pot treballar amb altres tipus d'usuaris, com ara LDAP, RADIUS o SSO. Quan es tracta d'un entorn amb molts comptes, és preferible utilitzar un servidor d'identitat centralitzat en lloc de crear molts usuaris locals.
 
-Introdueix el nom d'usuari i la contrasenya. A l'exemple, el nom és `usari`.
+Introdueix el nom d'usuari i la contrasenya. A l'exemple, el nom és `usuari`.
 
 ![Introducció del nom d'usuari i la contrasenya](img/100/captura_vpn_ipsec_00.1.jpg)
 
@@ -75,7 +75,7 @@ Configura el nou grup amb aquests valors:
 | --- | --- |
 | Name | `VPN_IPSEC_GROUP` |
 | Type | Firewall |
-| Members | `usari` |
+| Members | `usuari` |
 
 ![Creació del grup VPN_IPSEC_GROUP](img/100/captura_vpn_ipsec_04.jpg)
 
@@ -177,17 +177,29 @@ Si tots els valors són correctes, fes clic a **Create**. El FortiGate generarà
 
 ## 8. Configurar FortiClient
 
-Al client, crea una connexió Remote Access o IPsec amb els valors següents:
+Instal·la una versió de FortiClient compatible amb l'accés IPsec. Els noms exactes dels menús poden variar segons la versió i el sistema operatiu; en algunes versions l'opció és dins de **Remote Access > Configure VPN**.
+
+1. Obre FortiClient i tria **Add a new connection** o **Configure VPN**.
+2. Selecciona **IPsec VPN** com a tipus de connexió.
+3. Omple els camps del perfil:
 
 | Camp | Valor |
 | --- | --- |
 | Nom de la connexió | Un nom identificatiu, per exemple `Laboratori Fortinet` |
-| Remote Gateway | Adreça IP pública o DNS del FortiGate |
-| Authentication | Pre-shared Key |
+| Remote Gateway | Adreça IP pública o nom DNS públic del FortiGate |
+| Authentication Method | Pre-shared Key |
 | Pre-shared Key | La mateixa clau configurada al FortiGate |
-| Username | `usari` |
+| Username | `usuari` |
 
-No utilitzis una adreça privada com a Remote Gateway quan el client estigui fora de la xarxa local.
+4. Desa el perfil i inicia la connexió.
+5. Quan FortiClient ho demani, introdueix el nom d'usuari `usuari` i la contrasenya definida al FortiGate. Si la finestra de configuració permet seleccionar **Prompt on login**, és preferible no desar la contrasenya en un dispositiu compartit.
+6. Accepta o desa el perfil. Si apareix un avís de certificat, valida que correspongui realment al FortiGate abans de continuar.
+
+Utilitza com a **Remote Gateway** l'adreça pública del router o del FortiGate a la qual es pot arribar des d'Internet. Si el FortiGate és darrere d'un router NAT, aquest ha d'encaminar el trànsit IPsec cap a la interfície WAN corresponent. No utilitzis una adreça privada com a gateway quan el client estigui fora de la xarxa local.
+
+La configuració del client ha de coincidir amb la del FortiGate: clau precompartida, mètode i versió IKE, i autenticació d'usuari. Si la versió de FortiClient mostra opcions avançades d'IKE o XAuth, utilitza els valors compatibles amb el túnel creat per l'assistent; no canviïs els paràmetres criptogràfics sense actualitzar també la configuració del FortiGate.
+
+Quan la connexió s'estableixi, el client ha de rebre una adreça del rang `10.212.134.200-10.212.134.210`. Amb Split Tunnel activat, només les destinacions de xarxa local configurades al túnel passaran per la VPN; la resta del trànsit seguirà utilitzant la connexió habitual del client.
 
 ## 9. Comprovar el túnel
 
@@ -211,7 +223,7 @@ També pots revisar els paquets i el resultat de la política a **Log & Report >
 ## 10. Problemes habituals
 
 - **No es completa IKE:** comprova l'adreça pública, la interfície `wan1`, els ports UDP 500 i 4500 i que la clau coincideix.
-- **L'usuari no autentica:** confirma que `usari` està habilitat i que pertany a `VPN_IPSEC_GROUP`.
+- **L'usuari no autentica:** confirma que `usuari` està habilitat i que pertany a `VPN_IPSEC_GROUP`.
 - **El túnel connecta però no hi ha trànsit:** revisa les interfícies i les fonts de les polítiques, així com els objectes locals i VPN.
 - **No hi ha adreces disponibles:** comprova que el rang VPN no està esgotat i que no solapa una xarxa existent.
 - **No es resolen noms interns:** utilitza un servidor DNS intern accessible pels clients o configura el DNS al perfil VPN.
