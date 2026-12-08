@@ -13,6 +13,7 @@ Repositori amb instruccions i exemples per configurar un firewall Fortinet en un
 | [5. Configuració de les interfícies](5_configuracio_interficies.md) | Guia per consultar i configurar les interfícies de xarxa del Fortinet. |
 | [98. Configuració bàsica del FortiGate 60F](98_configuracio_basica_f60.md) | Guia gràfica i CLI per a la WAN per DHCP, la LAN `internal`, la ruta estàtica, la política NAT i les proves de connexió. |
 | [99. Restablir un FortiGate 60F](99_reset_fortinet.md) | Restabliment de fàbrica des de la CLI, opcions de restabliment i accés després del reinici. |
+| [100. Configuració VPN IPsec](100_vpn_ipsec.md) | Creació d'una VPN IPsec d'accés remot amb FortiClient, usuari local, grup Firewall i verificació. |
 | [Resum de comandes CLI](resum_comandes_cli.md) | Recull de les comandes utilitzades als documents de configuració. |
 
 ## Recomanacions
