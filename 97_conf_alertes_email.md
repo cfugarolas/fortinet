@@ -26,7 +26,7 @@ config system email-server
     set port 587
     set authenticate enable
     set username "reports@gmail.com"
-    set password "CONTRASENYA_D_APLICACIO"
+    set password "CONTRASENYA_APLICACIO"
 end
 ```
 
