@@ -2,6 +2,19 @@
 
 Aquest document recull les comandes CLI i les comprovacions incloses a les guies del repositori. Adapta els valors d'exemple al teu entorn i verifica les opcions disponibles a la versió de FortiOS instal·lada.
 
+## Índex
+
+- [Primer accés al firewall](#primer-accés-al-firewall)
+- [Ajustar les configuracions inicials](#ajustar-les-configuracions-inicials)
+- [Configurar una IP estàtica al firewall](#configurar-una-ip-estàtica-al-firewall)
+- [Verificar la llicència d'avaluació](#verificar-la-llicència-davaluació)
+- [Configuració de les interfícies](#configuració-de-les-interfícies)
+- [Activar l'autenticació de doble factor per correu](#activar-lautenticació-de-doble-factor-per-correu)
+- [Configurar alertes per correu electrònic](#configurar-alertes-per-correu-electrònic)
+- [Configuració bàsica del FortiGate 60F](#configuració-bàsica-del-fortigate-60f)
+- [Restablir un FortiGate 60F](#restablir-un-fortigate-60f)
+- [Configuració VPN IPsec](#configuració-vpn-ipsec)
+
 ## [Primer accés al firewall](1_primer_acces_al_firewall.md)
 
 Consultar les interfícies de xarxa:
