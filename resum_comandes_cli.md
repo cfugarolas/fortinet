@@ -1,6 +1,6 @@
 # Resum de les comandes CLI
 
-Aquest document recull les comandes CLI dels documents del repositori. S'hi aniran afegint els resums dels altres documents.
+Aquest document recull les comandes CLI i les comprovacions incloses a les guies del repositori. Adapta els valors d'exemple al teu entorn i verifica les opcions disponibles a la versió de FortiOS instal·lada.
 
 ## [Primer accés al firewall](1_primer_acces_al_firewall.md)
 
@@ -73,6 +73,131 @@ Consultar l'estat i la informació general del Fortinet, inclosa la informació 
 get system status
 ```
 
+## [Configuració de les interfícies](5_configuracio_interficies.md)
+
+Consultar la configuració de totes les interfícies:
+
+```bash
+config system interface
+show
+end
+```
+
+Consultar la configuració actual d'una interfície, per exemple `port2`:
+
+```bash
+config system interface
+edit "port2"
+show
+end
+```
+
+Configurar l'adreça IP, l'àlies i el rol WAN de `port2`. Substitueix els valors d'exemple pels del teu proveïdor:
+
+```bash
+config system interface
+edit "port2"
+set ip 60.89.123.1/30
+set alias "ISP-1"
+set role wan
+next
+end
+```
+
+Configurar `port3` per a un segon proveïdor:
+
+```bash
+config system interface
+edit "port3"
+set ip 45.32.12.1/30
+set alias "ISP-2"
+set role wan
+next
+end
+```
+
+## [Activar l'autenticació de doble factor per correu](96_activar_mfa_email.md)
+
+Consultar els administradors configurats i localitzar el nom exacte del compte:
+
+```bash
+config system admin
+show
+end
+```
+
+Assignar una adreça de correu i activar el doble factor per al compte nou. Substitueix el nom i l'adreça pels valors reals:
+
+```bash
+config system admin
+edit "admin_email"
+set email-to "correu@gmail.com"
+set two-factor email
+next
+end
+```
+
+Comprovar la configuració d'un compte concret:
+
+```bash
+config system admin
+edit "admin_email"
+show
+next
+end
+```
+
+Consultar els usuaris locals existents des del context global:
+
+```bash
+show user local
+```
+
+Activar el doble factor per correu per a un usuari local existent. Substitueix el nom i l'adreça pels valors reals:
+
+```bash
+config user local
+edit "usuari"
+set email-to "usuari@gmail.com"
+set two-factor email
+next
+end
+```
+
+## [Configurar alertes per correu electrònic](97_conf_alertes_email.md)
+
+Configurar el servidor SMTP de Gmail. Substitueix el compte i introdueix la contrasenya d'aplicació de manera segura, sense desar-la en documents compartits:
+
+```bash
+config system email-server
+set server "smtp.gmail.com"
+set security starttls
+set port 587
+set authenticate enable
+set username "reports@gmail.com"
+set password "CONTRASENYA_APLICACIO"
+end
+```
+
+Configurar els destinataris i els tipus d'alerta. Canvia els valors d'exemple pels necessaris:
+
+```bash
+config alertemail setting
+set email-interval 1
+set username "reports@gmail.com"
+set mailto1 "receptor1@gmail.com"
+set mailto2 "receptor2@gmail.com"
+set firewall-authentication-failure-logs enable
+set admin-login-logs enable
+end
+```
+
+Enviar un correu de prova:
+
+```bash
+diagnose log alertmail test
+```
+
 ## [Configuració bàsica del FortiGate 60F](98_configuracio_basica_f60.md)
 
 Configurar la WAN `wan1` per rebre una adreça per DHCP, sense acceptar la ruta per defecte del servidor DHCP, i configurar la LAN `internal`:
@@ -127,6 +252,7 @@ Comprovar la ruta, les interfícies i la connectivitat:
 ```bash
 get router info routing-table all
 get system interface physical
+show system interface
 execute ping 192.168.1.1
 execute ping 1.1.1.1
 execute ping www.fortinet.com
@@ -153,4 +279,14 @@ Restabliment als valors de fàbrica i apagada del dispositiu:
 
 ```bash
 execute factoryreset-shutdown
+```
+
+## [Configuració VPN IPsec](100_vpn_ipsec.md)
+
+Consultar l'estat de les passarel·les IKE, els túnels IPsec i les rutes:
+
+```bash
+diagnose vpn ike gateway list
+diagnose vpn tunnel list
+get router info routing-table all
 ```
