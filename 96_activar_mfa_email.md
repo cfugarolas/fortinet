@@ -8,7 +8,7 @@ Els noms de les opcions i la disponibilitat de l'autenticació per correu poden 
 
 - Inicia sessió amb un compte administrador que ja funcioni i que tingui permís per modificar administradors.
 - Tingues a punt una adreça de correu a la qual el nou administrador pugui accedir.
-- Configura i prova abans el servidor de correu de sortida del FortiGate. Pots seguir la guia [97. Configurar alertes per correu electrònic](97_conf_alertes_email.md). L'autenticació de doble factor necessita que el FortiGate pugui enviar el codi; configurar el destinatari per si sol no configura el servidor SMTP.
+- Configura i prova abans el servidor de correu de sortida del FortiGate. Pots seguir la guia [configurar alertes per correu electrònic](97_conf_alertes_email.md). L'autenticació de doble factor necessita que el FortiGate pugui enviar el codi; configurar el destinatari per si sol no configura el servidor SMTP.
 - Si és possible, conserva un altre compte administrador o un accés per consola fins que hagis comprovat que el nou inici de sessió funciona.
 
 > Un compte amb el perfil `super_admin` té permisos molt amplis. Assigna'l només a persones de confiança que necessitin aquests permisos.
