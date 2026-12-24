@@ -147,6 +147,8 @@ next
 end
 ```
 
+Per a un usuari normal d'accés VPN, utilitza un compte local, no un compte de `config system admin`. Afegeix-lo al grup Firewall del túnel (per exemple, `VPN_IPSEC_GROUP`) i limita els recursos accessibles amb les polítiques VPN.
+
 Consultar els usuaris locals existents des del context global:
 
 ```bash

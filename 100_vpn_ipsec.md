@@ -50,7 +50,7 @@ La contrasenya de la captura està emmascarada. Fes servir una contrasenya únic
 
 ![Opció d'autenticació de dos factors](img/100/captura_vpn_ipsec_01.jpg)
 
-En aquesta pantalla pots activar **Two-factor Authentication** perquè l'inici de sessió requereixi un segon factor, a més de la contrasenya. Activa-ho només si tens configurat el mètode o el token necessari per als usuaris; si no, deixa-ho desactivat per a aquest exemple.
+En aquesta pantalla pots activar **Two-factor Authentication** perquè l'inici de sessió requereixi un segon factor, a més de la contrasenya. Activa-ho només si tens configurat el mètode o el token necessari per als usuaris. Per utilitzar un usuari local normal amb MFA per correu, deixa aquesta opció desactivada durant la creació i segueix [la guia d'MFA per correu](96_activar_mfa_email.md) després. No creïs aquest usuari a la secció d'administradors: afegeix-lo al grup Firewall que utilitza el túnel i limita l'accés amb les polítiques VPN.
 
 ![Configuració addicional i estat de l'usuari](img/100/captura_vpn_ipsec_02.jpg)
 
@@ -58,7 +58,7 @@ Revisa les opcions següents:
 
 - Habilita **User Account Status** perquè el compte pugui autenticar-se.
 - Completa les dades de contacte només si són necessàries per identificar l'usuari.
-- Si està disponible i es requereix, configura l'autenticació de dos factors.
+- Si cal MFA per correu, configura'l després de crear l'usuari seguint la guia d'MFA.
 - Utilitza una contrasenya diferent per a cada usuari i no comparteixis el compte.
 
 Prem **Submit** quan el compte sigui correcte.

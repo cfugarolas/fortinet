@@ -1,15 +1,15 @@
 # Activar l'autenticació de doble factor per correu electrònic
 
-Aquesta guia explica com activar l'autenticació de doble factor per correu electrònic en un compte administrador del FortiGate. En iniciar sessió, a més de la contrasenya, l'usuari haurà d'introduir el codi que el FortiGate envia a la seva adreça de correu.
+Aquesta guia explica com activar l'autenticació de doble factor per correu electrònic en un compte administrador o en un usuari local normal del FortiGate. En autenticar-se, a més de la contrasenya, l'usuari haurà d'introduir el codi que el FortiGate envia a la seva adreça de correu.
 
 Els noms de les opcions i la disponibilitat de l'autenticació per correu poden variar segons la versió de FortiOS. Si una comanda no és acceptada, consulta les opcions disponibles amb `set ?` dins del context corresponent i la documentació de la versió instal·lada.
 
 ## Abans de començar
 
-- Inicia sessió amb un compte administrador que ja funcioni i que tingui permís per modificar administradors.
-- Tingues a punt una adreça de correu a la qual el nou administrador pugui accedir.
+- Inicia sessió amb un compte administrador que ja funcioni i que tingui permís per modificar la configuració necessària.
+- Tingues a punt una adreça de correu a la qual l'usuari que configuris pugui accedir.
 - Configura i prova abans el servidor de correu de sortida del FortiGate. Pots seguir la guia [configurar alertes per correu electrònic](97_conf_alertes_email.md). L'autenticació de doble factor necessita que el FortiGate pugui enviar el codi; configurar el destinatari per si sol no configura el servidor SMTP.
-- Si és possible, conserva un altre compte administrador o un accés per consola fins que hagis comprovat que el nou inici de sessió funciona.
+- Conserva l'accés administratiu actual fins que hagis comprovat que la configuració i l'inici de sessió funcionen.
 
 > Un compte amb el perfil `super_admin` té permisos molt amplis. Assigna'l només a persones de confiança que necessitin aquests permisos.
 
@@ -75,11 +75,16 @@ Després:
 
 Un cop configurat `set two-factor email`, és normal que l'usuari hagi de proporcionar un codi addicional en iniciar sessió. L'opció de doble factor i el mètode de correu també es poden veure a la configuració del compte a l'entorn gràfic; la ubicació exacta depèn de FortiOS.
 
-## 5. Activar el doble factor per a un usuari local
+## 5. Configurar un usuari normal amb MFA només per a la VPN
 
-Aquest procediment és per a un usuari local d'autenticació, no per a un compte administrador configurat a `config system admin`. Comprova primer que l'usuari local existeixi i que el servidor de correu del FortiGate estigui configurat i funcioni.
+Per donar accés a la VPN a una persona sense permisos d'administració, utilitza un usuari local normal. No el creïs a **System > Administrators** ni a `config system admin`: un usuari local no és un administrador del FortiGate.
 
-Des del context global de la CLI, consulta els usuaris locals:
+1. Crea o selecciona un usuari de tipus **Local User** a **User & Authentication > User Definition**. Defineix una contrasenya segura i una adreça de correu accessible.
+2. Afegeix aquest usuari al grup Firewall que utilitza el túnel VPN. Per a l'exemple de la guia [Configuració VPN IPsec](100_vpn_ipsec.md), és `VPN_IPSEC_GROUP`. Si el grup encara no existeix, crea'l seguint aquella guia.
+3. Comprova que el túnel VPN i les polítiques només donin accés als recursos que aquest usuari necessita. Ser membre del grup VPN no li dona permisos d'administració, però les polítiques VPN determinen a quines xarxes i serveis pot accedir.
+4. Assegura't que el servidor de correu del FortiGate estigui configurat i funcioni; consulta [Configurar alertes per correu electrònic](97_conf_alertes_email.md).
+
+Des del context global de la CLI, consulta els usuaris locals i comprova el nom exacte:
 
 ```text
 show user local
@@ -96,7 +101,7 @@ config user local
 end
 ```
 
-Per verificar la configuració, torna al context global i executa `show user local`, o consulta el compte concret dins de `config user local`. Prova l'inici de sessió amb l'usuari i confirma que rep el codi abans de donar per acabada la configuració.
+La configuració MFA pertany al compte local, no a una VPN concreta. Perquè aquest compte utilitzi el MFA només en aquest cas, dedica'l a l'accés VPN i no el facis servir per a altres serveis. Prova la connexió amb FortiClient i confirma que el codi arribi i que l'usuari només pugui accedir als recursos permesos per les polítiques VPN. Comprova també que la versió de FortiOS i el mètode d'autenticació del túnel admetin el doble factor per correu.
 
 ## Si el codi no arriba
 
