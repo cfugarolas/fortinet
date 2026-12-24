@@ -24,7 +24,7 @@ La disponibilitat de l'opció a la GUI varia segons la versió de FortiOS i el t
 Des de la interfície gràfica del FortiGate, crea un compte administrador nou:
 
 1. Obre la secció d'administradors. La ubicació del menú pot variar segons la versió de FortiOS.
-2. Crea un usuari amb un nom identificatiu, per exemple `admin_email`.
+2. Crea un usuari amb un nom identificatiu, per exemple `admin_fortigate`.
 3. Assigna-li el perfil `super_admin` si realment necessita permisos d'administració totals.
 4. Defineix una contrasenya segura i introdueix l'adreça de correu que rebrà els codis.
 5. Deixa desactivada l'autenticació de doble factor durant la creació inicial i desa l'usuari.
@@ -36,12 +36,12 @@ No activis encara el doble factor des de la interfície gràfica: en aquesta gui
 Connecta't a la CLI amb el compte administrador que ja funciona. Per consultar la configuració dels administradors:
 
 ```text
-config system admin
+config system admin_fortigate
     show
 end
 ```
 
-Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `admin_email`; substitueix-lo pel nom que has creat.
+Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `admin_fortinet`; substitueix-lo pel nom de l'usuaru administrador que has creat.
 
 ## 3. Activar el doble factor per correu
 
@@ -49,16 +49,16 @@ Configura l'adreça de correu i selecciona el mètode `email` per al compte nou:
 
 ```text
 config system admin
-    edit admin
-        set email-to "correu@gmail.com"
+    edit admin_fortinet
+        set email-to "correu_admin_fortigate@gmail.com"
         set two-factor email
     next
 end
 ```
 
-Canvia `admin` pel nom exacte de l'usuari administrador i `correu@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
+Canvia `admin_fortigate` pel nom exacte de l'usuari administrador i `correu_admin_fortigate@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
 
-Si l'usuari creat es diu `admin`, fes servir `edit "admin"`; `edit` selecciona la configuració d'aquell compte i no crea un altre nom d'usuari. Comprova amb `show` que has seleccionat l'usuari correcte abans de fer canvis, especialment si ja hi ha un compte amb aquest nom.
+Si ho vols fer sobre l'usuari `admin`, fes servir `edit "admin"`; `edit` selecciona la configuració d'aquell compte i no crea un altre nom d'usuari. Comprova amb `show` que has seleccionat l'usuari correcte abans de fer canvis, especialment si ja hi ha un compte amb aquest nom.
 
 ## 4. Comprovar la configuració i iniciar sessió
 
@@ -66,7 +66,7 @@ Torna a consultar la configuració per verificar que el compte tingui l'adreça 
 
 ```text
 config system admin
-    edit admin
+    edit admin_fortigate
         show
     next
 end
