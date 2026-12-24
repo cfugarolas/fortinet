@@ -49,7 +49,7 @@ Configura l'adreça de correu i selecciona el mètode `email` per al compte nou:
 
 ```text
 config system admin
-    edit "admin_email"
+    edit admin
         set email-to "correu@gmail.com"
         set two-factor email
     next
