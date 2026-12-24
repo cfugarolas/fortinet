@@ -101,7 +101,7 @@ Per verificar la configuració, torna al context global i executa `show user loc
 ## Si el codi no arriba
 
 - Confirma que `set email-to` conté l'adreça correcta.
-- Comprova que el servidor SMTP estigui configurat i que el FortiGate pugui enviar correus. Revisa la guia [97. Configurar alertes per correu electrònic](97_conf_alertes_email.md).
+- Comprova que el servidor SMTP estigui configurat i que el FortiGate pugui enviar correus. Revisa la guia [Configurar alertes per correu electrònic](97_conf_alertes_email.md).
 - Revisa les carpetes de correu brossa i les regles de filtratge del proveïdor.
 - Consulta els registres del FortiGate i les opcions disponibles a la CLI per a la versió instal·lada.
 - Mantén l'accés alternatiu d'administració fins a resoldre el problema. No desactivis ni modifiquis l'únic compte amb què pots recuperar l'accés.
