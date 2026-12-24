@@ -56,7 +56,7 @@ config system admin
 end
 ```
 
-Canvia `admin_email` pel nom exacte de l'usuari i `correu@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
+Canvia `admin` pel nom exacte de l'usuari administrador i `correu@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
 
 Si l'usuari creat es diu `admin`, fes servir `edit "admin"`; `edit` selecciona la configuració d'aquell compte i no crea un altre nom d'usuari. Comprova amb `show` que has seleccionat l'usuari correcte abans de fer canvis, especialment si ja hi ha un compte amb aquest nom.
 
@@ -66,7 +66,7 @@ Torna a consultar la configuració per verificar que el compte tingui l'adreça 
 
 ```text
 config system admin
-    edit "admin_email"
+    edit admin
         show
     next
 end
