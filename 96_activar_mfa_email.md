@@ -4,6 +4,12 @@ Aquesta guia explica com activar l'autenticació de doble factor per correu elec
 
 Els noms de les opcions i la disponibilitat de l'autenticació per correu poden variar segons la versió de FortiOS. Si una comanda no és acceptada, consulta les opcions disponibles amb `set ?` dins del context corresponent i la documentació de la versió instal·lada.
 
+## Per què configurar el MFA per correu des de la CLI?
+
+En moltes versions de FortiOS, la interfície gràfica permet activar el doble factor o configurar el servidor de correu, però no ofereix l'opció específica **Email** per a cada usuari. La configuració SMTP només indica al FortiGate com enviar correus; no selecciona el correu com a segon factor ni assigna l'adreça del destinatari a l'usuari. Per això, quan aquesta opció no apareix a la GUI, cal configurar el mètode i el destinatari des de la CLI amb `set two-factor email` i `set email-to`.
+
+La disponibilitat de l'opció a la GUI varia segons la versió de FortiOS i el tipus de compte. En algunes versions pot ser possible configurar-la des de la interfície gràfica; comprova les opcions de la versió instal·lada. Si la GUI no permet seleccionar **Email**, consulta també l'ajuda de la CLI (`set ?`) dins de `config system admin` per a un administrador o `config user local` per a un usuari local.
+
 ## Abans de començar
 
 - Inicia sessió amb un compte administrador que ja funcioni i que tingui permís per modificar la configuració necessària.
