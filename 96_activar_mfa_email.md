@@ -31,6 +31,8 @@ Des de la interfície gràfica del FortiGate, crea un compte administrador nou:
 
 No activis encara el doble factor des de la interfície gràfica: en aquesta guia l'activarem des de la CLI. No modifiquis el compte administrador existent si l'objectiu és afegir un usuari nou.
 
+> **Avís:** No provis mai d'activar el doble factor al compte administrador `admin`. Si hi ha una errada de configuració o el FortiGate no té connexió a Internet per enviar el codi, et pots quedar sense accés al firewall. Configura'l en un compte administrador nou i conserva el compte actual com a accés alternatiu.
+
 ## 2. Consultar els administradors des de la CLI
 
 Connecta't a la CLI amb el compte administrador que ja funciona. Per consultar la configuració dels administradors:
@@ -58,7 +60,7 @@ end
 
 Canvia `admin_fortigate` pel nom exacte de l'usuari administrador i `correu_admin_fortigate@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
 
-Si ho vols fer sobre l'usuari `admin`, fes servir `edit "admin"`; `edit` selecciona la configuració d'aquell compte i no crea un altre nom d'usuari. Comprova amb `show` que has seleccionat l'usuari correcte abans de fer canvis, especialment si ja hi ha un compte amb aquest nom.
+No facis servir `edit "admin"` per activar-hi el doble factor. `edit` selecciona la configuració d'aquell compte; per tant, comprova amb `show` que has seleccionat el compte nou abans de fer canvis.
 
 ## 4. Comprovar la configuració i iniciar sessió
 
