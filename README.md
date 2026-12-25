@@ -11,6 +11,7 @@ Repositori amb instruccions i exemples per configurar un firewall Fortinet en un
 | [3. Configurar una IP estàtica al firewall](3_configurar_ip_estatica_firewall.md) | Canvi de `port1` de DHCP a una adreça IP estàtica, tant des de la interfície web com des de la CLI. |
 | [4. Verificar la llicència d'avaluació](4_verificacio_llicencia_eva.md) | Consulta de l'estat de la llicència d'avaluació del Fortinet. |
 | [5. Configuració de les interfícies](5_configuracio_interficies.md) | Guia per consultar i configurar les interfícies de xarxa del Fortinet. |
+| [95. Restablir amb el botó físic](95_boton_reset.md) | Precaucions i procediment general de restabliment de fàbrica amb el botó extern, segons el model. |
 | [96. Activar l'autenticació de doble factor per correu](96_activar_mfa_email.md) | Creació d'un usuari administrador i activació del doble factor per correu des de la CLI. |
 | [97. Configurar alertes per correu electrònic](97_conf_alertes_email.md) | Creació d'un compte de Gmail amb contrasenya d'aplicació i configuració de les alertes per correu al FortiGate. |
 | [98. Configuració bàsica del FortiGate 60F](98_configuracio_basica_f60.md) | Guia gràfica i CLI per a la WAN per DHCP, la LAN `internal`, la ruta estàtica, la política NAT i les proves de connexió. |
