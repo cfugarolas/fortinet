@@ -63,7 +63,7 @@ end
 
 Canvia `admin_fortigate` pel nom exacte de l'usuari administrador i `correu_admin_fortigate@gmail.com` per la seva adreça real. No escriguis aquí cap contrasenya ni cap codi de verificació.
 
-No facis servir `edit "admin"` per activar-hi el doble factor. `edit` selecciona la configuració d'aquell compte; per tant, comprova amb `show` que has seleccionat el compte nou abans de fer canvis.
+> ⚠️ **No facis servir `edit "admin"` per activar-hi el doble factor.** `edit` selecciona la configuració d'aquell compte; per tant, comprova amb `show` que has seleccionat el compte nou abans de fer canvis.
 
 ## 4. Comprovar la configuració i iniciar sessió
 
