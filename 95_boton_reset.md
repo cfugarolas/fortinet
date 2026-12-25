@@ -8,7 +8,7 @@ Aquesta guia resumeix com utilitzar el botó de reinici extern dels models Forti
 - Desa una còpia de seguretat recent de la configuració, si és possible.
 - Si el FortiGate es gestiona remotament, prepara accés local o per consola abans de continuar.
 
-> **Atenció:** el restabliment de fàbrica esborra la configuració personalitzada, inclosos els comptes d'administració, les interfícies, les polítiques, les rutes i les VPN. Després caldrà restaurar una còpia de seguretat o tornar a configurar el dispositiu.
+> ⚠️ **Atenció:** el restabliment de fàbrica esborra la configuració personalitzada, inclosos els comptes d'administració, les interfícies, les polítiques, les rutes i les VPN. Després caldrà restaurar una còpia de seguretat o tornar a configurar el dispositiu.
 
 El restabliment no actualitza ni canvia la versió de FortiOS: el dispositiu s'iniciarà amb el firmware que ja tenia instal·lat.
 
