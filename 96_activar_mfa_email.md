@@ -38,7 +38,7 @@ No activis encara el doble factor des de la interfície gràfica: en aquesta gui
 Connecta't a la CLI amb el compte administrador que ja funciona. Per consultar la configuració dels administradors:
 
 ```text
-config system admin_fortigate
+config system admin
     show
 end
 ```
