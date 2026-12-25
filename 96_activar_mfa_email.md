@@ -43,7 +43,10 @@ config system admin
 end
 ```
 
+![Exemple de la sortida de la comanda show dels administradors](img/96/captura_mfa_01.jpg)
+
 Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `admin_fortinet`; substitueix-lo pel nom de l'usuaru administrador que has creat.
+
 
 ## 3. Activar el doble factor per correu
 
