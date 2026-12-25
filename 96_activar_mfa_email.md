@@ -45,7 +45,7 @@ end
 
 ![Exemple de la sortida de la comanda show dels administradors](img/96/captura_mfa_01.jpg)
 
-Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `admin_fortinet`; substitueix-lo pel nom de l'usuaru administrador que has creat.
+Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `admin_fortigate`; substitueix-lo pel nom de l'usuaru administrador que has creat.
 
 
 ## 3. Activar el doble factor per correu
@@ -54,7 +54,7 @@ Configura l'adreça de correu i selecciona el mètode `email` per al compte nou:
 
 ```text
 config system admin
-    edit admin_fortinet
+    edit admin_fortigate
         set email-to "correu_admin_fortigate@gmail.com"
         set two-factor email
     next
