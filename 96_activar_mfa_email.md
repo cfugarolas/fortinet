@@ -50,7 +50,7 @@ Localitza el nom exacte del compte nou. En els exemples següents s'utilitza `ad
 Configura l'adreça de correu i selecciona el mètode `email` per al compte nou:
 
 ```text
-config system admin
+config system admin_fortigate
     edit admin_fortinet
         set email-to "correu_admin_fortigate@gmail.com"
         set two-factor email
