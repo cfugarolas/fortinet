@@ -84,7 +84,11 @@ Després:
 3. Comprova que el codi arribi a l'adreça configurada i introdueix-lo quan el FortiGate el demani.
 4. Confirma que pots entrar a l'entorn gràfic i que tens el nivell d'accés esperat.
 
-Un cop configurat `set two-factor email`, és normal que l'usuari hagi de proporcionar un codi addicional en iniciar sessió. L'opció de doble factor i el mètode de correu també es poden veure a la configuració del compte a l'entorn gràfic; la ubicació exacta depèn de FortiOS.
+![Pantalla d'inici de sessió que demana el codi MFA enviat per correu](img/96/captura_mfa_02.jpg)
+
+> **Exemple:** Després d'introduir el nom d'usuari i la contrasenya, el FortiGate indica que enviarà un codi a l'adreça associada al compte, que es mostra parcialment oculta. Quan rebis el missatge, introdueix el codi al camp **Token Code** i selecciona **Login**. El text i l'aspecte poden variar segons la versió de FortiOS.
+
+L'opció de doble factor i el mètode de correu també es poden veure a la configuració del compte a l'entorn gràfic; la ubicació exacta depèn de FortiOS.
 
 ## 5. Configurar un usuari normal amb MFA només per a la VPN
 
